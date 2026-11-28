@@ -147,6 +147,17 @@ AI should **not** spend credits on:
 - Manual `videos.json` edits for each new video
 - Pasting Merlin transcripts into chat when fetch/clipboard scripts can do it
 
+## Current Website Hosting
+
+The search UI is native to https://www.rabbittdesign.net/youtube (Squarespace).
+Production search data is served from https://rabbitt-youtube-data.fly.dev/search-index.json.
+Pushing this source repository alone does not update the live website.
+Deploy the rebuilt search index and its gzip copy to the existing Fly app, preserving
+its current Nginx configuration and other hosted data (including catalog-data.json).
+The live index omits duplicated transcript text from searchText and sets
+searchTextTrimmed=true; the website appends the transcript when loading it.
+Preserve that behavior or clear the flag when deploying a full searchText value.
+
 ## Hosting Direction
 
 GitHub Pages is the easiest first version because it can host a static searchable site for free. Squarespace is probably better for SEO if the final goal is to bring search traffic back to your main website, but it may require one of these approaches:
